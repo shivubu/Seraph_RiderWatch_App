@@ -367,7 +367,7 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                         mp1.release();
                         mp1=null;
                     }
-                    if(loopPlayer!=null)
+                    if(loopPlayer!=null && i!=hk)
                     {
                         loopPlayer.release();
                         loopPlayer=null;
