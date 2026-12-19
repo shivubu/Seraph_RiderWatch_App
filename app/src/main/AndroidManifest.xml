@@ -5,7 +5,7 @@
     <uses-feature android:name="android.hardware.type.watch" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher_faceplate"
         android:label="@string/app_name"
@@ -29,8 +29,7 @@
         <activity android:name=".ReiwaRiders1" android:exported="false" />
         <activity android:name=".Showa" android:exported="false" />
         <activity android:name=".Ohma" android:exported="false" />
-        <activity android:name=".Gozyuger" android:exported="false" />
-        <activity android:name=".MainActivity" android:exported="true" />
+        <activity android:name=".MainActivity" android:exported="false" />
 
         <uses-library
             android:name="com.google.android.wearable"

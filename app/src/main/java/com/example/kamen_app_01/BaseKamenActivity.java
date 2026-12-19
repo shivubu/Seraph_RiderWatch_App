@@ -16,12 +16,14 @@ import androidx.appcompat.app.AppCompatActivity;public abstract class BaseKamenA
     protected abstract ImageView getLocalImageView();
     protected abstract Class<?> getBackTargetClass();
     protected abstract View getRotaryView();
+    private static final String EXPECTED_SHA256 = "D244DCBE5BD83C11F8E537A43C4FF6EA28BDC43D1953A8F6ABB23A045DA7D1AE";
 
     // NEW: Each child activity will put its unique bezel code here
     protected abstract void setupRotaryLogic();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {super.onCreate(savedInstanceState);
+        verifyAppSignature();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
@@ -117,5 +119,50 @@ import androidx.appcompat.app.AppCompatActivity;public abstract class BaseKamenA
         }
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
+    }
+    private void verifyAppSignature() {
+        boolean isDebug = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if(isDebug)
+        {
+            return;
+        }
+        try {
+            android.content.pm.PackageInfo packageInfo;
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                packageInfo = getPackageManager().getPackageInfo(
+                        getPackageName(), android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES);
+                if (packageInfo.signingInfo == null) {
+                    finishAffinity();
+                    return;
+                }
+                checkSignatures(packageInfo.signingInfo.getApkContentsSigners());
+            } else {
+                packageInfo = getPackageManager().getPackageInfo(
+                        getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES);
+                checkSignatures(packageInfo.signatures);
+            }
+        } catch (Exception e) {
+            finishAffinity();
+        }
+    }
+
+    private void checkSignatures(android.content.pm.Signature[] signatures) throws Exception {
+        if (signatures == null || signatures.length == 0) {
+            finishAffinity();
+            return;
+        }
+        for (android.content.pm.Signature signature : signatures) {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] digest = md.digest(signature.toByteArray());
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : digest) {
+                String hex = Integer.toHexString(0xFF & b);
+                if (hex.length() == 1) hexString.append('0');
+                hexString.append(hex);
+            }
+            if (!hexString.toString().equalsIgnoreCase(EXPECTED_SHA256)) {
+                finishAffinity();
+            }
+        }
     }
 }
