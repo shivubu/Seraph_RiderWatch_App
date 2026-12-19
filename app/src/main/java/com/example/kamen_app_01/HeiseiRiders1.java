@@ -406,7 +406,10 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                             mp1 = MediaPlayer.create(HeiseiRiders1.this, finishersound.get(i));
                         }
                         mp1.start();
-                        mp1.setOnCompletionListener(mp2 -> myLocalImage.clearAnimation());
+                        if(i!=hk && loopPlayer==null)
+                        {
+                            mp1.setOnCompletionListener(mp2 -> myLocalImage.clearAnimation());
+                        }
                     });
                     super.onLongPress(e);
                 }
