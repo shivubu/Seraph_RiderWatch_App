@@ -57,7 +57,7 @@ public class ReiwaRiders1 extends BaseKamenActivity {
         };
         int[] sounds = {R.raw.zerotwo,R.raw.sabercross,R.raw.reviultimate,R.raw.geats9,R.raw.gotchardrainbow,R.raw.gavvover,R.raw.zeztzexdream};
         int[] henshinsounds={R.raw.henshinzerotwo,R.raw.henshincrosssaber,R.raw.henshinrevicerex,R.raw.henshingeats9,R.raw.henshingotchardrainbow,R.raw.henshingavvover,R.raw.henshin_zeztzexdream};
-        int[] longpress={R.raw.lpzeroone,R.raw.lpsaber,R.raw.lprevi,R.raw.lpgeats,R.raw.lpgotchard};
+        int[] longpress={R.raw.lpzeroone,R.raw.lpsaber,R.raw.lprevi,R.raw.lpgeats,R.raw.lpgotchard,R.raw.lpgavv,R.raw.lpzeztz};
         int[] finishersounds={R.raw.finisher_zerotwo,R.raw.finisher_crosssaber,R.raw.finisher_reviultimate,R.raw.finisher_geats9_1,R.raw.finisher_gotchardrainbow,R.raw.lpgavvover,R.raw.finisher_zeztzexdream_1};
         int[] gavvover={R.raw.gavvover0,R.raw.gavvover1,R.raw.gavvover2,R.raw.gavvover3};
         int[] gavvmaster={R.raw.mastergummy,R.raw.mastersnack,R.raw.mastermarsh,R.raw.masterchoco,R.raw.mastercandy,R.raw.masterdonuts,R.raw.mastercake};
@@ -269,7 +269,13 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                         mp1=null;
                     }
                     myLocalImage.startAnimation(fade);
-                    if(i==zt)
+                    if(i<=ze && flag==1)
+                    {
+                        flag=0;
+                        mp=MediaPlayer.create(ReiwaRiders1.this,longpresssound.get(i));
+
+                    }
+                    else if(i==zt)
                     {
                         switch(hellrise)
                         {
@@ -290,13 +296,7 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                     {
                         mp=MediaPlayer.create(ReiwaRiders1.this,R.raw.saberprimitvedragon);
                     }
-                    else if(i<=gr && flag==1)
-                    {
-                        flag=0;
-                        mp=MediaPlayer.create(ReiwaRiders1.this,longpresssound.get(i));
-
-                    }
-                    else if(i==gom)
+                    else if(i==gom && flag==0)
                     {
                         switch(gavvmode)
                         {
@@ -309,14 +309,23 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                             case 1:mp=MediaPlayer.create(ReiwaRiders1.this,R.raw.gavvmaster);break;
                             case 2:mp=MediaPlayer.create(ReiwaRiders1.this,R.raw.amazinggummy);break;
                         }
+                        flag=1;
                     }
-                    else if (i==ze && hoi==1) {
-                        mp = MediaPlayer.create(ReiwaRiders1.this, R.raw.zeztz_hoi);
+                    else if (i==ze) {
+                        if(hoi==1)
+                        {
+                            mp = MediaPlayer.create(ReiwaRiders1.this, R.raw.zeztz_hoi);
+                        }
+                        else
+                        {
+                            mp=MediaPlayer.create(ReiwaRiders1.this,sound.get(i));
+                        }
+                        flag=1;
                     }
                     else
                     {
                         mp=MediaPlayer.create(ReiwaRiders1.this,sound.get(i));
-                        if(i<=gr)
+                        if(i<=ze)
                         {
                             flag=1;
                         }
@@ -543,9 +552,9 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                             switch(gavvmode)
                             {
                                 case 0: gavvmode=1;masterindex=-1;
-                                    myLocalImage.setImageResource(R.drawable.gavvmaster);break;
+                                    myLocalImage.setImageResource(R.drawable.gavvmaster);flag=0;break;
                                 case 2: gavvmode=0;overindex=-1;gavvoverhenshin=0;
-                                    myLocalImage.setImageResource(R.drawable.gavvover);break;
+                                    myLocalImage.setImageResource(R.drawable.gavvover);flag=0;break;
                             }
                         }
                         if (upSwipe)
@@ -555,9 +564,9 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                             switch(gavvmode)
                             {
                                 case 0: gavvmode=2;
-                                    myLocalImage.setImageResource(R.drawable.gavvamazing);break;
+                                    myLocalImage.setImageResource(R.drawable.gavvamazing);flag=0;break;
                                 case 1: gavvmode=0;overindex=-1;gavvoverhenshin=0;
-                                    myLocalImage.setImageResource(R.drawable.gavvover);break;
+                                    myLocalImage.setImageResource(R.drawable.gavvover);flag=0;break;
                             }
                         }
 
@@ -581,6 +590,7 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                             {
                                 hoi = 1;
                                 zeztzfinisher = 0;
+                                flag=0;
                                 myLocalImage.setImageResource(R.drawable.zeztz_hoi);
                                 mp = MediaPlayer.create(ReiwaRiders1.this, R.raw.transition2);
                                 mp.start();
@@ -592,6 +602,7 @@ public class ReiwaRiders1 extends BaseKamenActivity {
                             {
                                 hoi=0;
                                 zeztzfinisher=0;
+                                flag=0;
                                 myLocalImage.setImageResource(R.drawable.zeztz_exdream);
                                 mp=MediaPlayer.create(ReiwaRiders1.this,R.raw.transition2);
                                 mp.start();
