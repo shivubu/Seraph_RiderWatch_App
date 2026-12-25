@@ -146,7 +146,7 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                         if(rightSwipe)
                         {
                             rs_index++;
-                            if(rs_index>=rs_hflag)
+                            if(rs_index>=ryukisounds.length)
                             {
                                 rs_index=0;
                             }
@@ -158,7 +158,7 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                             rs_index--;
                             if(rs_index<0)
                             {
-                                rs_index=rs_hflag-1;
+                                rs_index= ryukisounds.length-1;
                             }
                             mp=MediaPlayer.create(HeiseiRiders1.this,ryukisound.get(rs_index));
                             mp.start();
