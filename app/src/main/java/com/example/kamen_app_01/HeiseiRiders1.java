@@ -27,8 +27,9 @@ public class HeiseiRiders1 extends BaseKamenActivity {
     int i=0,flag=0,kabuto=0,hculoop=0,blade,decade_index;
     private Drawable[] backgroundImages;
     ImageView myLocalImage;
-    int ku=0,fb=3,bkf=4,hk=6,deno=7,kiva=8,decade=9;
+    int ku=0,rs=2,fb=3,bkf=4,hk=6,deno=7,kiva=8,decade=9;
     int fb_mode=-1;
+    int rs_hflag=0,rs_index=-1;
     @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +59,7 @@ public class HeiseiRiders1 extends BaseKamenActivity {
         int[] longprsssounds={R.raw.lpkuuga,R.raw.lpagito,R.raw.lpryuki,R.raw.lpfaiz,R.raw.lpblade,R.raw.lphibiki,R.raw.lpkabuto,R.raw.lpdeno,R.raw.lpkiva,R.raw.lpdecade};
         int[] finishersounds={R.raw.finisher_kuugault,R.raw.finisher_agitoshining,R.raw.finisher_ryukisurvive,R.raw.finisher_faizblaster,R.raw.finisher_bladeking_1,R.raw.finisher_hibikiarmed,R.raw.finisher_kabutohyper,R.raw.finisher_denoliner,R.raw.finisher_kivaemperor,R.raw.finisher_decadecomplete};
         int[] decadesounds={R.raw.decade_invisible,R.raw.decade_illusion,R.raw.decade_finalformride,R.raw.decade_finalkamenattackformride,R.raw.decade_rekka,R.raw.decade_terebi_kun};
+        int[] ryukisounds={R.raw.ryuki_advent,R.raw.ryuki_swordvent,R.raw.ryuki_shootvent,R.raw.ryuki_guardvent,R.raw.ryuki_trickvent,R.raw.ryuki_copyvent,R.raw.ryuki_stealvent,R.raw.ryuki_confinevent,R.raw.ryuki_strangevent,R.raw.ryuki_timevent};
         ArrayList<Integer> sound = new ArrayList<>();
         for (int j : sounds) {
             sound.add(j);
@@ -77,6 +79,10 @@ public class HeiseiRiders1 extends BaseKamenActivity {
         ArrayList<Integer> decadesound = new ArrayList<>();
         for (int j : decadesounds) {
             decadesound.add(j);
+        }
+        ArrayList<Integer> ryukisound = new ArrayList<>();
+        for (int j : ryukisounds) {
+            ryukisound.add(j);
         }
         myLocalImage = findViewById(R.id.imageView6);
         myLocalImage.setImageDrawable(backgroundImages[i]);
@@ -117,6 +123,45 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                             mp=MediaPlayer.create(HeiseiRiders1.this,R.raw.kuuga_attack_1);
                             mp.start();
 
+                        }
+                    }
+                    else if(i==rs)
+                    {
+                        myLocalImage.clearAnimation();
+                        if(mp!=null)
+                        {
+                            mp.release();
+                            mp=null;
+                        }
+                        if(mp1!=null)
+                        {
+                            mp1.release();
+                            mp1=null;
+                        }
+                        if(loopPlayer!=null)
+                        {
+                            loopPlayer.release();
+                            loopPlayer=null;
+                        }
+                        if(rightSwipe)
+                        {
+                            rs_index++;
+                            if(rs_index>=rs_hflag)
+                            {
+                                rs_index=0;
+                            }
+                            mp=MediaPlayer.create(HeiseiRiders1.this,ryukisound.get(rs_index));
+                            mp.start();
+                        }
+                        else if(leftSwipe)
+                        {
+                            rs_index--;
+                            if(rs_index<0)
+                            {
+                                rs_index=rs_hflag-1;
+                            }
+                            mp=MediaPlayer.create(HeiseiRiders1.this,ryukisound.get(rs_index));
+                            mp.start();
                         }
                     }
                     else if(i==fb)
@@ -433,7 +478,18 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                     mp=MediaPlayer.create(HeiseiRiders1.this,R.raw.finaljudgementformtime);
                     mp.start();
                     mp.setOnCompletionListener(mp -> {
-                        mp1=MediaPlayer.create(HeiseiRiders1.this,henshinsound.get(i));
+                        if(i==rs)
+                        {
+                            switch(rs_hflag)
+                            {
+                                case 0:mp1=MediaPlayer.create(HeiseiRiders1.this,R.raw.henshin_ryukisurvive_0);rs_hflag=1;break;
+                                case 1:mp1=MediaPlayer.create(HeiseiRiders1.this,R.raw.henshinryukisurvive);rs_hflag=0;break;
+                            }
+                        }
+                        else
+                        {
+                            mp1=MediaPlayer.create(HeiseiRiders1.this,henshinsound.get(i));
+                        }
                         mp1.start();
                         mp1.setOnCompletionListener(mp2 -> myLocalImage.clearAnimation());
                     });
@@ -538,6 +594,7 @@ public class HeiseiRiders1 extends BaseKamenActivity {
                     myLocalImage.setImageDrawable(backgroundImages[i]);
                     switch(i)
                     {
+                        case 2:rs_index=-1;rs_hflag=0;break;
                         case 3:fb_mode=-1;break;
                         case 4:blade=0;
                         case 6:kabuto=hculoop=0;break;
