@@ -1157,7 +1157,7 @@ public class MainActivity extends BaseKamenActivity{
                     myLocalImage.setImageDrawable(backgroundImages[currentImageIndex]);
                     switch(currentImageIndex)
                     {
-                        case 0:finalForm=0;
+                        case 0:finalForm=0;break;
                         case 1:sru=0;break;
                         case 2:exc_index=-1;faizblastermode=0;break;
                         case 5:drivemode=0;break;
