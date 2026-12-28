@@ -29,7 +29,7 @@ public class MainActivity extends BaseKamenActivity{
     ImageView myLocalImage;
     private Drawable[] backgroundImages;
     private int currentImageIndex = 0,flag=0,zt_index,ztweap_index,hazard_flag=0,genmflag=0,fumetsuflag=0,bahamut=0,sabermode=0,flag1=0,ohmaflag=0,superherosenki1=0,superherosenki2=0,wonder1=0,wonder2=0,geatsflag=0,fumetsu=0,dea,rampage_index,phblade_index,exc_index,drivemode,sru,finalForm,gotchard,gotchardfinisher;
-    int ksru=1,fn=2,dc=3,ote=4,dn=5,gm=7,cb=8,eb=9,oz=10,zt=11,swa=12,dg=13,gu=14,gh=15,zad=16;
+    int seraph=0,ksru=1,fn=2,dc=3,ote=4,dn=5,gm=7,cb=8,eb=9,oz=10,zt=11,swa=12,dg=13,gu=14,gh=15,zad=16;
     int zeztzfinisher = 0;
     int faizblastermode=0;
     @SuppressLint("ClickableViewAccessibility")
@@ -132,7 +132,7 @@ public class MainActivity extends BaseKamenActivity{
                         loopPlayer=null;
                     }
                     myLocalImage.startAnimation(fade);
-                    if(currentImageIndex==0 && finalForm==1)
+                    if(currentImageIndex==seraph && finalForm==1)
                     {
                         mp=MediaPlayer.create(MainActivity.this,R.raw.finisher_seraphsupreme);
                         mp.start();
@@ -278,7 +278,7 @@ public class MainActivity extends BaseKamenActivity{
                         loopPlayer=null;
                     }
                     myLocalImage.startAnimation(fade);
-                    if(currentImageIndex==0)
+                    if(currentImageIndex==seraph)
                     {
                         switch(finalForm) {
                             case 0:
@@ -295,7 +295,7 @@ public class MainActivity extends BaseKamenActivity{
                         mp=MediaPlayer.create(MainActivity.this,R.raw.finaljudgementformtime);
                         mp.start();
                         mp.setOnCompletionListener(mp -> {
-                            if(currentImageIndex==0 && finalForm==1)
+                            if(currentImageIndex==seraph && finalForm==1)
                             {
                                 mp1=MediaPlayer.create(MainActivity.this,R.raw.henshin_seraphsupreme_prime);
                             }
@@ -370,7 +370,7 @@ public class MainActivity extends BaseKamenActivity{
                         loopPlayer=null;
                     }
                     myLocalImage.startAnimation(fade);
-                    if(currentImageIndex==0 && finalForm==1)
+                    if(currentImageIndex==seraph && finalForm==1)
                     {
                         mp=MediaPlayer.create(MainActivity.this,R.raw.seraphsupremeridewatch);
                     }
@@ -459,7 +459,7 @@ public class MainActivity extends BaseKamenActivity{
                     boolean upSwipe = diffY < -SWIPE_THRESHOLD_DISTANCE && Math.abs(velocityY) > SWIPE_THRESHOLD_VELOCITY && Math.abs(diffX) < SWIPE_THRESHOLD_DISTANCE;
                     boolean rightSwipe = diffX > SWIPE_THRESHOLD_DISTANCE && Math.abs(velocityX) > SWIPE_THRESHOLD_VELOCITY && Math.abs(diffY) < SWIPE_THRESHOLD_DISTANCE;
                     boolean leftSwipe = diffX < -SWIPE_THRESHOLD_DISTANCE && Math.abs(velocityX) > SWIPE_THRESHOLD_VELOCITY && Math.abs(diffY) < SWIPE_THRESHOLD_DISTANCE;
-                    if(currentImageIndex==0)
+                    if(currentImageIndex==seraph)
                     {
                         myLocalImage.clearAnimation();
                         if (mp != null) {
