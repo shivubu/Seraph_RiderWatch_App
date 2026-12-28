@@ -479,7 +479,7 @@ public class MainActivity extends BaseKamenActivity{
                         {
                             myLocalImage.setImageResource(R.drawable.finalform);
                             finalForm=1;
-                            mp=MediaPlayer.create(MainActivity.this,R.raw.transition2);
+                            mp=MediaPlayer.create(MainActivity.this,R.raw.ohma);
                             mp.start();
                         }
                         if(upSwipe && finalForm==1)
