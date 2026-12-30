@@ -205,8 +205,9 @@ public class MainActivity extends BaseKamenActivity{
                                 {
                                     switch(bahamut)
                                     {
-                                        case 0 : mp1=MediaPlayer.create(MainActivity.this,R.raw.lpsaberub1);break;
-                                        case 1 : mp1=MediaPlayer.create(MainActivity.this,R.raw.lpsaberub2);break;
+                                        case 0 : mp1=MediaPlayer.create(MainActivity.this,R.raw.finisher_saberub_alt);break;
+                                        case 1 : mp1=MediaPlayer.create(MainActivity.this,R.raw.lpsaberub1);break;
+                                        case 2 : mp1=MediaPlayer.create(MainActivity.this,R.raw.lpsaberub2);break;
                                     }
                                 }
                                 else if(sabermode==2)
@@ -983,6 +984,9 @@ public class MainActivity extends BaseKamenActivity{
                                 {
                                     bahamut=1;
                                 }
+                                else if (bahamut==2) {
+                                    bahamut=0;
+                                }
                             }
                             else if(sabermode==2)
                             {
@@ -1003,7 +1007,10 @@ public class MainActivity extends BaseKamenActivity{
                                     wonder2 = 0;
                                 }
                             } else if (sabermode == 1) {
-                                if (bahamut == 1) {
+                                if (bahamut == 0) {
+                                    bahamut = 2;
+                                }
+                                else if (bahamut == 1) {
                                     bahamut = 0;
                                 }
                             } else if (sabermode == 2) {
